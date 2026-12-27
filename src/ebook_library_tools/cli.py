@@ -23,7 +23,10 @@ def main(argv=None) -> int:
     parser.add_argument("--keep-going", action="store_true",
                         help="With --apply/--apply-plan: continue after a per-book error and report failures")
     parser.add_argument("--nested-saga", choices=("last", "concat"), default="last")
+    parser.add_argument("--output-dir", type=Path, help="Existing directory for CSV exports")
     args = parser.parse_args(argv)
+    if args.output_dir and not args.export_csv:
+        parser.error("--output-dir requires --export-csv")
     if args.raw_csv and not args.export_csv:
         parser.error("--raw-csv requires --export-csv")
     if args.keep_going and not (args.apply or args.apply_plan):
@@ -39,7 +42,7 @@ def main(argv=None) -> int:
                       f"recorded={item['recorded']}, original={item['original']}, "
                       f"destination={item['copy']}, backup={item['backup_state']}")
         elif args.export_csv:
-            print(f"Export: {export_csv(root, raw=args.raw_csv)}")
+            print(f"Export: {export_csv(root, raw=args.raw_csv, output_dir=args.output_dir)}")
         else:
             moves = load_plan(root, args.apply_plan) if args.apply_plan else plan(root, args.nested_saga)
             for move in moves:

@@ -301,8 +301,9 @@ def spreadsheet_cell(value: str) -> str:
     return "'" + value if stripped.startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value
 
 
-def export_csv(root: Path, *, raw: bool = False) -> Path:
+def export_csv(root: Path, *, raw: bool = False, output_dir: Path | None = None) -> Path:
     root = checked_root(root)
+    output = checked_root(output_dir) if output_dir is not None else root
     rows = []
     for path in discover(root):
         metadata = read_metadata(path)
@@ -313,7 +314,7 @@ def export_csv(root: Path, *, raw: bool = False) -> Path:
     writer.writeheader()
     writer.writerows(rows)
     # A unique export preserves previous exports even on repeated runs.
-    target = root / f"goodreads_import_{uuid4().hex}.csv"
+    target = output / f"goodreads_import_{uuid4().hex}.csv"
     with target.open("x", newline="", encoding="utf-8-sig") as stream:
         stream.write(buffer.getvalue())
     problems = validate_goodreads_csv(target)

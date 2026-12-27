@@ -47,6 +47,22 @@ The old executable is not reused. The old source is preserved outside this repos
 
 No executable build is distributed. Reproducible executable packaging remains a future decision.
 
+## Separate books and management files
+
+Use an existing output directory to keep exports outside the book collection.
+Each run creates a new CSV. Without `--output-dir`, the CLI still exports to the library root.
+
+```powershell
+python -m ebook_library_tools --root '../Novelas' --export-csv --output-dir .
+```
+
+For a portable launcher, copy `examples/organizar_epub.py` and the
+`src/ebook_library_tools` package directory into a management folder alongside
+the `Novelas` folder. Running the launcher without arguments previews changes.
+Use `--root` to select another collection. CSV exports and the activity log
+default to the launcher folder. Recovery backups stay with the selected library.
+Keep logs, plans and exports private.
+
 ## License
 
 Licensed under the [MIT License](LICENSE).

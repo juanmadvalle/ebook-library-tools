@@ -8,6 +8,7 @@ dist/
 *.epub
 *.log
 goodreads_import*.csv
+goodreads_library_export*.csv
 .ebook-organizer/
 ebook-plan*.json
 demo-library/

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Support a separate CSV output directory and a portable launcher for sibling collections.
+
 - Add `--keep-going` for `--apply`/`--apply-plan`: record per-book errors in the
   journal, continue, and exit nonzero. Backups keep failed books recoverable.
 - Validate exported CSV against the Goodreads import columns (header, title,
